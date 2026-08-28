@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/bg_pergamino">
+
+    <!-- Pantalla de Inicio -->
+    <LinearLayout
+        android:id="@+id/layoutInicio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚔ Combate RPG ⚔"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="@color/rojo_carmesi"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Una batalla por turnos te espera"
+            android:textSize="14sp"
+            android:textStyle="italic"
+            android:textColor="@color/madera_oscura"
+            android:layout_marginBottom="34dp"/>
+
+        <Button
+            android:id="@+id/btnIrASeleccion"
+            android:layout_width="220dp"
+            android:layout_height="52dp"
+            android:background="@drawable/btn_medieval"
+            android:textColor="@color/pergamino"
+            android:textStyle="bold"
+            android:text="INICIAR JUEGO" />
+    </LinearLayout>
+
+    <!-- Pantalla de Selección de Equipo -->
+    <ScrollView
+        android:id="@+id/layoutSeleccion"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Configura tu Equipo"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/rojo_carmesi"
+                android:layout_gravity="center"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- Personaje 1 -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Personaje 1" android:textStyle="bold" android:textColor="@color/texto_pergamino"/>
+            <EditText
+                android:id="@+id/nombreP1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texto_pergamino"
+                android:textColorHint="@color/cuero"
+                android:hint="Ingresa el nombre"/>
+            <Spinner
+                android:id="@+id/tipoP1"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_panel_medieval"
+                android:layout_marginBottom="10dp"/>
+
+            <!-- Personaje 2 -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Personaje 2" android:textStyle="bold" android:textColor="@color/texto_pergamino"/>
+            <EditText
+                android:id="@+id/nombreP2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texto_pergamino"
+                android:textColorHint="@color/cuero"
+                android:hint="Ingresa el nombre"/>
+            <Spinner
+                android:id="@+id/tipoP2"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_panel_medieval"
+                android:layout_marginBottom="10dp"/>
+
+            <!-- Personaje 3 -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Personaje 3" android:textStyle="bold" android:textColor="@color/texto_pergamino"/>
+            <EditText
+                android:id="@+id/nombreP3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texto_pergamino"
+                android:textColorHint="@color/cuero"
+                android:hint="Ingresa el nombre"/>
+            <Spinner
+                android:id="@+id/tipoP3"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_panel_medieval"
+                android:layout_marginBottom="10dp"/>
+
+            <!-- Personaje 4 -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Personaje 4" android:textStyle="bold" android:textColor="@color/texto_pergamino"/>
+            <EditText
+                android:id="@+id/nombreP4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texto_pergamino"
+                android:textColorHint="@color/cuero"
+                android:hint="Ingresa el nombre"/>
+            <Spinner
+                android:id="@+id/tipoP4"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_panel_medieval"
+                android:layout_marginBottom="20dp"/>
+
+            <Button
+                android:id="@+id/btnConfirmar"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/btn_medieval"
+                android:textColor="@color/pergamino"
+                android:textStyle="bold"
+                android:text="CONFIRMAR Y PELEAR" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Pantalla de Combate -->
+    <LinearLayout
+        android:id="@+id/layoutCombate"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- Barra superior: turno + botón de música -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:id="@+id/txtInfoTurno"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Ronda 1 - Turno de: Defensores"
+                android:gravity="center"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/dorado_claro"
+                android:background="@drawable/bg_banner_turno"
+                android:padding="10dp"/>
+
+            <Button
+                android:id="@+id/btnMusica"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/btn_azul"
+                android:textColor="@color/pergamino"
+                android:textSize="18sp"
+                android:padding="0dp"
+                android:text="🎵" />
+        </LinearLayout>
+
+        <!-- Paneles de Equipos -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <!-- Equipo Aliado -->
+            <LinearLayout
+                android:id="@+id/panelAliado"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="4dp"/>
+
+            <!-- Equipo Enemigo -->
+            <LinearLayout
+                android:id="@+id/panelEnemigo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="4dp"/>
+        </LinearLayout>
+
+        <!-- Botones de Acción -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp">
+            <Button
+                android:id="@+id/btnAtacar"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="52dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/btn_medieval"
+                android:textColor="@color/pergamino"
+                android:textStyle="bold"
+                android:text="⚔ ATACAR" />
+            <Button
+                android:id="@+id/btnUsarEstrategia"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="52dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/btn_azul"
+                android:textColor="@color/pergamino"
+                android:textStyle="bold"
+                android:text="✦ ESTRATEGIA"/>
+        </LinearLayout>
+
+        <!-- Log de Combate -->
+        <ScrollView
+            android:id="@+id/logScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_log_pergamino"
+            android:padding="4dp">
+            <TextView
+                android:id="@+id/txtLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                android:textColor="@color/texto_pergamino"
+                android:text=""/>
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>
